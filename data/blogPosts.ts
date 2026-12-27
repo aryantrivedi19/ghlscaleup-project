@@ -14,6 +14,17 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
       {
+            icon: 'Home',
+            tag: 'Real Estate',
+            title: 'Who Can Set Up GoHighLevel for a Real Estate Team? How to Compare Providers',
+            excerpt: 'Who can set up GoHighLevel for a real estate team? Compare provider types, test them with five lead scenarios and see what to ask before you hire.',
+            slug: 'gohighlevel-real-estate-expert',
+            date: 'December 26, 2026',
+            readTime: '32 min read',
+            featured: true,
+            image: '/blog/gohighlevel-real-estate-provider-demo.png',
+      },
+      {
             icon: 'Settings',
             tag: 'SaaS Mode',
             title: 'How to Test That a New GoHighLevel SaaS Signup Gets the Correct Snapshot and Account Access',
