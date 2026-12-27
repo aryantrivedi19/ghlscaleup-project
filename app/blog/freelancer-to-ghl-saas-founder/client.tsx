@@ -14,20 +14,14 @@ import {
   Target,
   Users,
   BarChart3,
-  Calendar,
   Briefcase,
   ArrowRight,
-  Copy,
   Linkedin,
   Twitter,
   BookOpen,
   Settings,
   Star,
-  Zap,
-  LineChart,
-  Award,
   Coffee,
-  Globe,
   Shield
 } from 'lucide-react';
 import CopyButton from '@/components/blog/CopyButton';

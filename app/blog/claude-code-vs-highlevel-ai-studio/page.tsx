@@ -3,12 +3,10 @@ import ClaudeCodeVsHighLevelAIStudioClient from './client';
 
 export const metadata: Metadata = {
   title: 'Claude Code vs HighLevel AI Studio: Which to Use',
-  description: 'Claude Code vs HighLevel AI Studio compared for websites and apps code control, CRM connection, cost, maintenance, and whether AI Studio projects can actually be exported.',
-  keywords: 'Claude Code vs HighLevel AI Studio, Claude Code or AI Studio, HighLevel AI Studio vs Claude Code, best AI builder for GoHighLevel, Claude Code for GoHighLevel, HighLevel AI Studio website builder, AI Studio vs Claude Code website, Claude Code vs AI website builder',
+  description: 'Claude Code vs HighLevel AI Studio for websites and apps: code control, CRM connection, cost, maintenance and whether AI Studio projects can be exported.', keywords: 'Claude Code vs HighLevel AI Studio, Claude Code or AI Studio, HighLevel AI Studio vs Claude Code, best AI builder for GoHighLevel, Claude Code for GoHighLevel, HighLevel AI Studio website builder, AI Studio vs Claude Code website, Claude Code vs AI website builder',
   openGraph: {
     title: 'Claude Code vs HighLevel AI Studio: Which to Use',
-    description: 'Claude Code vs HighLevel AI Studio compared for websites and apps code control, CRM connection, cost, maintenance, and whether AI Studio projects can actually be exported.',
-    url: 'https://www.ghlscaleup.com/blog/claude-code-vs-highlevel-ai-studio',
+    description: 'Claude Code vs HighLevel AI Studio for websites and apps: code control, CRM connection, cost, maintenance and whether AI Studio projects can be exported.', url: 'https://www.ghlscaleup.com/blog/claude-code-vs-highlevel-ai-studio',
     siteName: 'GHL Scale Up',
     images: [
       {
@@ -27,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Claude Code vs HighLevel AI Studio: Which to Use',
-    description: 'Claude Code vs HighLevel AI Studio compared for websites and apps code control, CRM connection, cost, maintenance, and whether AI Studio projects can actually be exported.',
+    description: 'Claude Code vs HighLevel AI Studio for websites and apps: code control, CRM connection, cost, maintenance and whether AI Studio projects can be exported.',
     images: ['/blog-images/claude-code-vs-highlevel-ai-studio-twitter.jpg'],
     site: '@GHLScaleUp',
     creator: '@GHLScaleUp',
@@ -56,7 +54,7 @@ const articleSchema = {
   '@type': 'Article',
   headline: 'Claude Code vs HighLevel AI Studio: Which Should You Use to Build Websites and Apps?',
   description:
-    'Claude Code vs HighLevel AI Studio compared for websites and apps code control, CRM connection, cost, maintenance, and whether AI Studio projects can actually be exported.',
+    'Claude Code vs HighLevel AI Studio for websites and apps: code control, CRM connection, cost, maintenance and whether AI Studio projects can be exported.',
   image: 'https://www.ghlscaleup.com/blog-images/claude-code-vs-highlevel-ai-studio-og.jpg',
   datePublished: '2026-09-12T00:00:00.000Z',
   dateModified: '2026-09-12T00:00:00.000Z',

@@ -2,11 +2,11 @@ import { Metadata } from 'next';
 import ConnectClickUpToGoHighLevelClient from './client';
 
 export const metadata: Metadata = {
-  title: 'How to Connect ClickUp to GoHighLevel: Setup & Automation | GHL Scale Up',
+  title: 'How to Connect ClickUp to GoHighLevel: Setup & Automation',
   description: 'Learn how to connect ClickUp and GoHighLevel using native workflows, triggers, actions, data mapping, automation use cases, limitations, and troubleshooting.',
   keywords: 'ClickUp GoHighLevel integration; ClickUp triggers; GoHighLevel ClickUp workflows; ClickUp automation; create ClickUp tasks from GoHighLevel; ClickUp to GHL; native integration; Zapier vs native integration',
   openGraph: {
-    title: 'How to Connect ClickUp to GoHighLevel: Setup & Automation | GHL Scale Up',
+    title: 'How to Connect ClickUp to GoHighLevel: Setup & Automation',
     description: 'Learn how to connect ClickUp and GoHighLevel using native workflows, triggers, actions, data mapping, automation use cases, limitations, and troubleshooting.',
     url: 'https://www.ghlscaleup.com/blog/connect-clickup-to-gohighlevel',
     siteName: 'GHL Scale Up',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Connect ClickUp to GoHighLevel: Setup & Automation (2026)',
+    title: 'How to Connect ClickUp to GoHighLevel: Setup & Automation',
     description: 'Connect ClickUp to GoHighLevel with native workflow triggers and actions. Setup steps, trigger/action tables, use cases, limits, and troubleshooting.',
     images: ['/blog-images/connect-clickup-to-gohighlevel-twitter.jpg'],
     site: '@GHLScaleUp',
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'How to Connect ClickUp to GoHighLevel: Setup, Triggers, Actions & Automation',
+  headline: 'How to Connect ClickUp to GoHighLevel: Setup & Automation',
   description:
     'Connect ClickUp to GoHighLevel with native workflow triggers and actions. Setup steps, trigger/action tables, use cases, limits, and troubleshooting.',
   image: 'https://www.ghlscaleup.com/blog-images/connect-clickup-to-gohighlevel-og.jpg',

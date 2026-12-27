@@ -9,43 +9,14 @@ import {
   Linkedin,
   Twitter,
   BookOpen,
-  Zap,
   AlertTriangle,
-  Clock,
   Rocket,
-  CheckCircle2,
   Image as ImageIcon,
-  Target,
-  GitCompare,
-  BarChart3,
-  Layers,
-  Workflow,
-  Mailbox,
-  ListChecks,
-  ClipboardCheck,
-  Settings,
-  Users,
-  Calendar,
-  MessageCircle,
-  Phone,
-  Layout,
-  GitBranch,
-  Sparkles,
-  Award,
-  TrendingUp,
-  Star,
-  Server,
-  Globe,
-  CreditCard,
-  Smartphone,
-  Briefcase,
-  Compass,
-  Database,
 } from 'lucide-react';
 
 import Image from 'next/image';
 import BookingModal from '@/components/BookingModal';
-import { Button } from '../../../components/ui/button';
+
 
 export default function ConnectClickUpToGoHighLevelClient() {
   const [activeId, setActiveId] = useState<string>('');

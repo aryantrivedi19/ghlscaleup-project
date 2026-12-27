@@ -2,11 +2,11 @@ import { Metadata } from 'next';
 import ConnectZapierToGoHighLevelClient from './client';
 
 export const metadata: Metadata = {
-  title: 'How to Connect Zapier to GoHighLevel: Setup Guide | GHL Scale Up',
+  title: 'How to Connect Zapier to GoHighLevel: Setup Guide',
   description: 'Learn how to connect Zapier to GoHighLevel through LeadConnector, map fields, build a Zap, troubleshoot errors, and decide when to use native GHL workflows.',
   keywords: 'Zapier GoHighLevel integration; LeadConnector Zapier; GoHighLevel Zapier setup; GHL Zapier automation; Zapier triggers and actions; field mapping; Zapier troubleshooting; Zapier vs GoHighLevel workflows',
   openGraph: {
-    title: 'How to Connect Zapier to GoHighLevel: Setup Guide | GHL Scale Up',
+    title: 'How to Connect Zapier to GoHighLevel: Setup Guide',
     description: 'Learn how to connect Zapier to GoHighLevel through LeadConnector, map fields, build a Zap, troubleshoot errors, and decide when to use native GHL workflows.',
     url: 'https://www.ghlscaleup.com/blog/connect-zapier-to-gohighlevel',
     siteName: 'GHL Scale Up',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'How to Connect Zapier to GoHighLevel: Setup Guide | GHL Scale Up',
+title: 'How to Connect Zapier to GoHighLevel: Setup Guide',
     description: 'Learn how to connect Zapier to GoHighLevel through LeadConnector, map fields, build a Zap, troubleshoot errors, and decide when to use native GHL workflows.',
     images: ['/blog-images/connect-zapier-to-gohighlevel-twitter.jpg'],
     site: '@GHLScaleUp',
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'How to Connect Zapier to GoHighLevel: Setup, Triggers, and When Not to Use It (2026)',
+  headline: 'How to Connect Zapier to GoHighLevel: Setup Guide',
   description:
     'Learn how to connect Zapier to GoHighLevel through LeadConnector, map fields, build a Zap, troubleshoot errors, and decide when to use native GHL workflows.',
   image: 'https://www.ghlscaleup.com/blog-images/connect-zapier-to-gohighlevel-og.jpg',

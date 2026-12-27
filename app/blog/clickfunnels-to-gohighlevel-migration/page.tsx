@@ -1,5 +1,5 @@
+// app/blog/clickfunnels-to-gohighlevel-migration/page.tsx
 import { Metadata } from 'next';
-import Script from 'next/script';
 import ClickFunnelsToGHLMigrationClient from './client';
 
 const SLUG = 'clickfunnels-to-gohighlevel-migration';
@@ -178,18 +178,15 @@ export default function ClickFunnelsToGHLMigrationPage() {
 
   return (
     <>
-      <Script
-        id="article-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }}
       />
-      <Script
-        id="howto-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema).replace(/</g, '\\u003c') }}
       />
-      <Script
-        id="faq-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />

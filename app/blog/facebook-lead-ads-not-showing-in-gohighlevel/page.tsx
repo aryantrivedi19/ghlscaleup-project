@@ -1,22 +1,23 @@
+// app/blog/facebook-lead-ads-not-showing-in-gohighlevel/page.tsx
 import { Metadata } from 'next';
-import Script from 'next/script';
 import FacebookLeadAdsClient from './client';
 
 const SLUG = 'facebook-lead-ads-not-showing-in-gohighlevel';
 const CANONICAL = `https://www.ghlscaleup.com/blog/${SLUG}`;
 const OG_IMAGE = `https://www.ghlscaleup.com/images/blog/${SLUG}-og.jpg`;
+const TITLE = 'Facebook Lead Ads Not Showing in GoHighLevel? Trace It';
+const DESCRIPTION =
+  "Facebook leads missing in GoHighLevel? Send a test lead with Meta's Lead Ads Testing Tool and trace it through Lead Access, mapping, contacts and workflows.";
 
 export const metadata: Metadata = {
-  title: 'Facebook Lead Ads Not Showing in GoHighLevel? Trace a Test Lead',
-  description:
-    "Facebook leads missing in GoHighLevel? Send a test lead with Meta's Lead Ads Testing Tool and trace it through Lead Access, mapping, contacts and workflows.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords:
     'facebook leads not showing in gohighlevel, facebook lead ads testing tool, meta lead ads testing tool, lead ads testing tool, how to test facebook lead ads, gohighlevel facebook integration, how to connect facebook lead form to gohighlevel, facebook lead ads not working, facebook lead ads crm integration, facebook leads not syncing, gohighlevel troubleshooting',
   authors: [{ name: 'Radhika Agrawal' }],
   openGraph: {
-    title: 'Facebook Lead Ads Not Showing in GoHighLevel? Trace a Test Lead',
-    description:
-      "Facebook leads missing in GoHighLevel? Send a test lead with Meta's Lead Ads Testing Tool and trace it through Lead Access, mapping, contacts and workflows.",
+    title: TITLE,
+    description: DESCRIPTION,
     type: 'article',
     url: CANONICAL,
     publishedTime: '2026-12-08T00:00:00Z',
@@ -35,9 +36,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     site: '@ghlscaleup',
-    title: 'Facebook Lead Ads Not Showing in GoHighLevel? Trace a Test Lead',
-    description:
-      "Facebook leads missing in GoHighLevel? Send a test lead with Meta's Lead Ads Testing Tool and trace it through Lead Access, mapping, contacts and workflows.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: [OG_IMAGE],
   },
   alternates: { canonical: CANONICAL },
@@ -86,86 +86,79 @@ const FAQS = [
 ];
 
 export default function FacebookLeadAdsPage() {
+  const blogPostingSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: 'Facebook Lead Ads Not Showing in GoHighLevel? How to Trace a Test Lead',
+    description: DESCRIPTION,
+    image: OG_IMAGE,
+    datePublished: '2026-12-08',
+    dateModified: '2026-12-08',
+    author: {
+      '@type': 'Person',
+      name: 'Radhika Agrawal',
+      jobTitle: 'VP Growth and Marketing',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'GHL Scale Up',
+        url: 'https://www.ghlscaleup.com',
+      },
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'GHL Scale Up',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.ghlscaleup.com/web-app-manifest-192x192.png',
+      },
+    },
+    articleSection: 'Troubleshooting',
+    keywords: [
+      'facebook leads not showing in gohighlevel',
+      'facebook lead ads testing tool',
+      'meta lead ads testing tool',
+      'how to test facebook lead ads',
+      'gohighlevel facebook integration',
+      'facebook lead ads crm integration',
+      'facebook leads not syncing',
+    ],
+    mainEntityOfPage: { '@type': 'WebPage', '@id': CANONICAL },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.ghlscaleup.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.ghlscaleup.com/blog' },
+      { '@type': 'ListItem', position: 3, name: TITLE, item: CANONICAL },
+    ],
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
   return (
     <>
-      <Script
-        id="blogposting-schema"
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
-            headline: 'Facebook Lead Ads Not Showing in GoHighLevel? How to Trace a Test Lead',
-            description:
-              "Facebook leads missing in GoHighLevel? Send a test lead with Meta's Lead Ads Testing Tool and trace it through Lead Access, mapping, contacts and workflows.",
-            image: OG_IMAGE,
-            datePublished: '2026-12-08',
-            dateModified: '2026-12-08',
-            author: {
-              '@type': 'Person',
-              name: 'Radhika Agrawal',
-              jobTitle: 'VP Growth and Marketing',
-              worksFor: {
-                '@type': 'Organization',
-                name: 'GHL Scale Up',
-                url: 'https://www.ghlscaleup.com',
-              },
-            },
-            publisher: {
-              '@type': 'Organization',
-              name: 'GHL Scale Up',
-              logo: {
-                '@type': 'ImageObject',
-                url: 'https://www.ghlscaleup.com/web-app-manifest-192x192.png',
-              },
-            },
-            articleSection: 'Troubleshooting',
-            keywords: [
-              'facebook leads not showing in gohighlevel',
-              'facebook lead ads testing tool',
-              'meta lead ads testing tool',
-              'how to test facebook lead ads',
-              'gohighlevel facebook integration',
-              'facebook lead ads crm integration',
-              'facebook leads not syncing',
-            ],
-            mainEntityOfPage: { '@type': 'WebPage', '@id': CANONICAL },
-          }),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema).replace(/</g, '\\u003c') }}
       />
-
-      <Script
-        id="breadcrumb-schema"
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.ghlscaleup.com/' },
-              { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.ghlscaleup.com/blog' },
-              { '@type': 'ListItem', position: 3, name: 'Facebook Lead Ads Not Showing in GoHighLevel', item: CANONICAL },
-            ],
-          }),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
-
-      <Script
-        id="faq-schema"
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: FAQS.map((f) => ({
-              '@type': 'Question',
-              name: f.q,
-              acceptedAnswer: { '@type': 'Answer', text: f.a },
-            })),
-          }),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
-
       <FacebookLeadAdsClient />
     </>
   );
