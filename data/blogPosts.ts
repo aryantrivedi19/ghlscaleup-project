@@ -16,6 +16,17 @@ export const blogPosts: BlogPost[] = [
       {
             icon: 'Home',
             tag: 'Real Estate',
+            title: 'How to Check a Real Estate Enquiry Is Assigned to the Right Agent in GoHighLevel',
+            excerpt: 'Check that each real estate enquiry reaches the right agent in GoHighLevel. Test owners, routes, alerts and fallbacks, then trace leads that went wrong.',
+            slug: 'gohighlevel-real-estate-lead-assignment',
+            date: 'December 28, 2026',
+            readTime: '32 min read',
+            featured: true,
+            image: '/blog/gohighlevel-real-estate-lead-trace.png',
+      },
+      {
+            icon: 'Home',
+            tag: 'Real Estate',
             title: 'Who Can Set Up GoHighLevel for a Real Estate Team? How to Compare Providers',
             excerpt: 'Who can set up GoHighLevel for a real estate team? Compare provider types, test them with five lead scenarios and see what to ask before you hire.',
             slug: 'gohighlevel-real-estate-expert',
