@@ -104,10 +104,12 @@ export default function SyncGHLGoogleSheetsClient() {
     }
   };
 
+  // ✅ CORRECTION D: Updated FAQ to acknowledge the beta Google Sheets triggers
+  //    (check about every five minutes) instead of "not documented"
   const faqs = [
     {
       q: 'Can GoHighLevel connect directly to Google Sheets?',
-      a: 'Yes. GoHighLevel has a Google Sheets workflow action, documented as a Premium Workflow Action, that can create, look up, update and clear rows. It works from inside a workflow, so GoHighLevel sends data to the sheet. A Google Sheets trigger that starts a workflow was not documented.'
+      a: 'Yes. GoHighLevel has a Google Sheets workflow action, documented as a Premium Workflow Action, that can create, look up, update and clear rows. It works from inside a workflow, so GoHighLevel sends data to the sheet. Beta Google Sheets triggers also exist and check for new rows about every five minutes — they are not instant.'
     },
     {
       q: 'Do I need Zapier to connect GoHighLevel to Google Sheets?',
@@ -123,11 +125,11 @@ export default function SyncGHLGoogleSheetsClient() {
     },
     {
       q: 'Can I sync Google Sheets changes back to GoHighLevel?',
-      a: "Not with a documented native trigger. Zapier and Make can watch a sheet and then add or update contacts and opportunities. Make's Watch Changes trigger only detects edits made by a user in the Sheets app, not script or API changes."
+      a: "Not with a documented native trigger in the standard workflow builder. The beta Google Sheets triggers check for new rows about every five minutes, but reverse sync is still usually done with Zapier or Make, which can watch a sheet and then add or update contacts and opportunities. Make's Watch Changes trigger only detects edits made by a user in the Sheets app, not script or API changes."
     },
     {
       q: 'How often can the sync run?',
-      a: 'Event-based workflows run when the trigger fires. The Scheduler trigger cannot run more than once per hour and does not backfill missed runs. Google Sheets API write quotas also apply for custom setups. No source promises instant sync.'
+      a: 'Event-based workflows run when the trigger fires. The Scheduler trigger cannot run more than once per hour and does not backfill missed runs. Beta Google Sheets triggers check about every five minutes. Google Sheets API write quotas also apply for custom setups. No source promises instant sync.'
     },
     {
       q: 'How do I stop duplicate rows?',
@@ -161,8 +163,10 @@ export default function SyncGHLGoogleSheetsClient() {
     { id: 'start', title: 'Where Should You Start?' },
   ];
 
+  // ✅ CORRECTION D: Removed "one-way only" from the native method note;
+  //    now mentions the beta Google Sheets triggers that check about every five minutes
   const methodTable = [
-    { method: 'Native Google Sheets action', use: 'You log or update rows from GoHighLevel events', watch: 'Premium cost after 100 free lifetime executions; one-way only' },
+    { method: 'Native Google Sheets action', use: 'You log or update rows from GoHighLevel events', watch: 'Premium cost after 100 free lifetime executions; beta Google Sheets triggers check about every five minutes, not instantly' },
     { method: 'Zapier', use: 'You already use Zapier or need Sheets to GoHighLevel', watch: 'Only one HighLevel trigger listed on its integration page; confirm task limits and pricing' },
     { method: 'Make', use: 'You need branching, filters or data cleanup', watch: 'No appointment modules listed; Update a Row needs a row number' },
     { method: 'Custom Webhook plus Apps Script', use: 'You want no third-party platform and can maintain code', watch: 'Security of the web app; no documented webhook retry behavior' },
@@ -394,6 +398,7 @@ export default function SyncGHLGoogleSheetsClient() {
             </div>
 
             {/* Full-width Image Block */}
+            {/* ✅ CORRECTION D: Removed the visible "Featured image concept" note */}
             <div className="my-8 md:my-10 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-300">
               <div className="relative w-full bg-[#F8F9FB]">
                 <Image
@@ -406,10 +411,6 @@ export default function SyncGHLGoogleSheetsClient() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
                 />
               </div>
-              <div className="bg-[#F8F9FB] px-4 py-2.5 text-xs text-[#5C6880] border-t border-[#DDE1E9] flex items-center gap-2">
-                <ImageIcon className="w-3.5 h-3.5" />
-                <span>Featured image concept: A CRM pipeline card connected to a spreadsheet row by a single arrow.</span>
-              </div>
             </div>
 
             {/* Intro */}
@@ -421,11 +422,12 @@ export default function SyncGHLGoogleSheetsClient() {
             </p>
 
             {/* Section: Quick Answer */}
+            {/* ✅ CORRECTION D: Acknowledged beta Google Sheets triggers (check about every five minutes) */}
             <h2 id="quick-answer" className="text-2xl md:text-3xl font-bold text-[#1C2E4A] mt-10 mb-4">
               Quick answer
             </h2>
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-6">
-              One-way logging (new lead goes to a sheet): native action. Keeping rows current: native lookup then update. Sheet to GoHighLevel: Zapier or Make. Scheduled reporting: a different job, usually an API script or a reporting connector. Real-time is not promised by any source; plan for small delays.
+              One-way logging (new lead goes to a sheet): native action. Keeping rows current: native lookup then update. Sheet to GoHighLevel: Zapier or Make, or the beta Google Sheets triggers (which check about every five minutes). Scheduled reporting: a different job, usually an API script or a reporting connector. Real-time is not promised by any source; plan for small delays.
             </p>
 
             {/* Section: Why Sync */}

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
     publishedTime: '2026-11-16T00:00:00Z',
 
-    modifiedTime: '2026-11-16T00:00:00Z',
+    modifiedTime: '2026-12-27T00:00:00Z',
 
     authors: ['GHL Scale Up Team'],
 
@@ -88,7 +88,7 @@ export default function FeaturesSaveMoneyPage() {
               'https://www.ghlscaleup.com/images/blog/gohighlevel-features-that-save-money-og.jpg',
 
             datePublished: '2026-11-16',
-            dateModified: '2026-11-16',
+            dateModified: '2026-12-27',
 
             author: {
               '@type': 'Organization',
@@ -214,7 +214,8 @@ export default function FeaturesSaveMoneyPage() {
         }}
       />
 
-      <FeaturesSaveMoneyClient />      {/* Breadcrumb schema */}
+      <FeaturesSaveMoneyClient />
+      {/* Breadcrumb schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

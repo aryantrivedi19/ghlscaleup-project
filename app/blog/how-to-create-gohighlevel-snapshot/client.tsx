@@ -14,73 +14,18 @@ import {
   Zap,
   Shield,
   Clock,
-  Users,
-  Building2,
   Package,
   RefreshCw,
   AlertTriangle,
   Save,
   FolderTree,
-  CloudDownload,
   Award,
-  DollarSign,
   Rocket,
   Target,
   HeartHandshake,
   MessageCircle,
   Phone,
-  Search,
-  Trophy,
-  Facebook,
-  Lightbulb,
-  UserCheck,
-  UserX,
-  Compass,
-  Layers,
-  PanelTop,
-  LayoutDashboard,
-  Briefcase,
-  LifeBuoy,
-  Timer,
-  Trash2,
-  Download,
   BarChart3,
-  PieChart,
-  Workflow,
-  Globe,
-  Database,
-  Cloud,
-  GitBranch,
-  Sparkles,
-  GraduationCap,
-  Calendar,
-  Mail,
-  Tag,
-  GitMerge,
-  TrendingUp,
-  XCircle,
-  FileText,
-  Server,
-  CreditCard,
-  Smartphone,
-  Layout,
-  Mailbox,
-  Headphones,
-  FileQuestion,
-  HelpCircle,
-  Boxes,
-  Combine,
-  Link2,
-  Webhook,
-  RefreshCw as RefreshCwIcon,
-  ListChecks,
-  ClipboardList,
-  Printer,
-  Video,
-  Ticket,
-  TrendingDown,
-  Info,
-  Star
 } from 'lucide-react';
 
 
@@ -152,8 +97,9 @@ export default function CreateSnapshotClient() {
       a: "In Agency View, go to Accounts → Sub-Accounts and create a new sub-account. During the setup, select your Snapshot from the dropdown. GHL deploys all Snapshot assets to the new account automatically. After creation, spend 30–60 minutes customising business name, phone number, logo, email templates, and any placeholder copy for that specific client."
     },
     {
+      // ✅ CORRECTION D: Replaced "does not overwrite" with Override/Skip explanation
       q: "Can I load a Snapshot into an existing sub-account?",
-      a: "Yes. Go to Agency View → Sub-Accounts → find the account → Actions → Load Snapshot. Loading adds Snapshot assets alongside existing ones it does not overwrite. Be aware this can create duplicate workflows or funnels if the account already has similar items from a previous Snapshot. Review the account after loading and remove any duplicates."
+      a: "Yes. Go to Agency View → Sub-Accounts → find the account → Actions → Load Snapshot. When loading, GHL asks you to choose Override or Skip for existing items. Override replaces the existing item with the Snapshot version — and that replacement can't be undone from the snapshot load, so take a backup first. Skip keeps the existing item and leaves the Snapshot version out. Be aware this can create duplicate workflows or funnels if the account already has similar items from a previous Snapshot. Review the account after loading and remove any duplicates."
     },
     {
       q: "Can I sell my GoHighLevel Snapshot?",
@@ -306,7 +252,7 @@ export default function CreateSnapshotClient() {
             </div>
             <div>
               <div className="text-sm font-medium text-white">GHL Scale Up Team</div>
-              <div className="text-xs text-white/50">GoHighLevel Specialists · 200+ Builds Delivered · Updated April 2026</div>
+              <div className="text-xs text-white/50">GoHighLevel Specialists · 200+ Builds Delivered · Updated December 2026</div>
             </div>
           </div>
 
@@ -666,15 +612,20 @@ export default function CreateSnapshotClient() {
               ))}
             </div>
 
+            {/* ✅ CORRECTION D: Replaced "does not overwrite" with Override/Skip explanation */}
             <div className="bg-[#F8F9FB] border border-[#DDE1E9] rounded-xl p-5 my-6">
               <h3 className="text-base font-bold text-[#1A2236] mb-2">Deploying to an existing sub-account</h3>
               <p className="text-sm text-[#5C6880] leading-relaxed mb-2">
                 You can also load a Snapshot into an account that already has content.
                 Go to Agency View → Sub-Accounts → find the account → click Actions → Load Snapshot.
               </p>
-              <p className="text-sm text-[#DC3545] leading-relaxed">
-                <strong>Important:</strong> loading a Snapshot into an existing account adds the Snapshot's elements alongside whatever is already there.
-                It does not overwrite. This can create duplicates if the account already has workflows or funnels from a previous Snapshot.
+              <p className="text-sm text-[#DC3545] leading-relaxed mb-2">
+                <strong>Important:</strong> when loading, GHL asks you to choose <strong>Override</strong> or <strong>Skip</strong> for items that already exist.
+                <strong>Override</strong> replaces the existing item with the Snapshot version — and that replacement can't be undone from the snapshot load,
+                so take a backup before you override. <strong>Skip</strong> keeps the existing item and leaves the Snapshot version out.
+              </p>
+              <p className="text-sm text-[#5C6880] leading-relaxed">
+                Loading can also create duplicate workflows or funnels if the account already has similar items from a previous Snapshot.
                 Review and clean up after loading.
               </p>
             </div>

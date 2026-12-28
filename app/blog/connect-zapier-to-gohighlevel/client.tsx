@@ -185,13 +185,15 @@ export default function ConnectZapierToGoHighLevelClient() {
     { id: 'faq', title: 'Frequently Asked Questions' }
   ];
 
+  // ✅ CORRECTION A-3: Replaced "Stop All Workflows for Lead" with "Remove Lead from Workflow"
+  // ✅ CORRECTION A-4: Updated emergency-stop advice to recommend "Remove Lead from Workflow" for a specific workflow
   const triggerActionData = [
-    { type: 'Trigger', name: 'Pipeline Stage Changed', whatItDoes: 'Fires when an opportunity moves to a specified stage in a specified pipeline', typicalUse: 'Notify a rep, log to a spreadsheet, or push an offline conversion event to an ad platform when a deal advances' },
+    { type: 'Trigger', name: 'Pipeline Stage Changed', whatItDoes: 'Fires when an opportunity moves to a specified stage in a specified pipeline. This is the only LeadConnector trigger currently listed.', typicalUse: 'Notify a rep, log to a spreadsheet, or push an offline conversion event to an ad platform when a deal advances' },
     { type: 'Action', name: 'Add/Update Contact', whatItDoes: 'Creates a new contact or updates an existing one, with fields for name, phone, email, address, tags, source, and more', typicalUse: 'The default action for "new lead somewhere else → contact in GoHighLevel"' },
     { type: 'Action', name: 'Add/Update Opportunity', whatItDoes: 'Creates or updates an opportunity and assigns it to a pipeline and stage', typicalUse: 'Turning form or ad submissions directly into sales pipeline entries' },
     { type: 'Action', name: 'Add Lead to Workflow', whatItDoes: 'Adds a contact into an existing GoHighLevel workflow by Workflow ID', typicalUse: 'The connective step for the hybrid architecture — Zapier hands off, GoHighLevel automation takes over' },
     { type: 'Action', name: 'Add Task', whatItDoes: 'Creates a task, optionally assigned to a specific team member', typicalUse: 'Internal notifications tied to a contact record, without triggering a customer-facing sequence' },
-    { type: 'Action', name: 'Stop All Workflows for Lead', whatItDoes: 'Halts every active workflow running for a given contact', typicalUse: 'Emergency stop when a lead needs to be pulled out of automated sequences immediately' }
+    { type: 'Action', name: 'Remove Lead from Workflow', whatItDoes: 'Removes a contact from a specific GoHighLevel workflow by Workflow ID', typicalUse: 'The right way to stop messages for one particular workflow — for example, when a lead should be pulled out of a specific automated sequence' }
   ];
 
   const troubleshootingData = [
@@ -271,7 +273,7 @@ export default function ConnectZapierToGoHighLevelClient() {
             </div>
             <div>
               <div className="text-sm font-medium text-white">GHL Scale Up Team</div>
-              <div className="text-xs text-white/50">GoHighLevel Specialists · 200+ Builds Delivered · Updated September 2026</div>
+              <div className="text-xs text-white/50">GoHighLevel Specialists · 200+ Builds Delivered · Updated December 2026</div>
             </div>
           </div>
 
@@ -359,7 +361,7 @@ export default function ConnectZapierToGoHighLevelClient() {
                 </div>
               </div>
               <p className="text-xs text-white/60 leading-relaxed mb-3">
-                5+ years GHL experience · 200+ systems built globally. All integration details verified as of September 2026.
+                5+ years GHL experience · 200+ systems built globally. All integration details verified as of December 2026.
               </p>
               <Link href="https://www.ghlscaleup.com" className="text-[#0E9BF0] text-xs hover:underline">ghlscaleup.com</Link>
             </div>
@@ -445,8 +447,9 @@ export default function ConnectZapierToGoHighLevelClient() {
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
               A form gets submitted on Typeform, or a lead comes in through Facebook Lead Ads, or a payment clears in Stripe. Zapier detects that event (the trigger), and sends the relevant data to LeadConnector, which writes it into your GoHighLevel account as a new contact, an updated opportunity, or a triggered action (the action).
             </p>
+            {/* ✅ CORRECTION A-2: Removed claim about tag being picked up as trigger; corrected trigger description */}
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
-              The reverse also works: something happens inside GoHighLevel — a pipeline stage changes, a tag gets added — and Zapier picks that up as a trigger, then pushes the result out to another app: a Slack notification, a row in Google Sheets, an update in your accounting software.
+              The reverse also works: something happens inside GoHighLevel — a pipeline stage changes — and Zapier picks that up as a trigger, then pushes the result out to another app: a Slack notification, a row in Google Sheets, an update in your accounting software. Pipeline Stage Changed is the only LeadConnector trigger currently listed in Zapier. For other events, such as a tag being added, send a webhook from a GoHighLevel workflow to Zapier.
             </p>
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
               There's also a hybrid pattern worth knowing about, because it's what most working setups actually look like in practice:
@@ -479,7 +482,8 @@ export default function ConnectZapierToGoHighLevelClient() {
             <ol className="space-y-1 mb-4 text-sm text-[#5C6880] list-decimal list-inside">
               <li><strong className="text-[#1A2236]">Log into Zapier and start a new Zap.</strong> Click Create Zap from your dashboard.</li>
               <li><strong className="text-[#1A2236]">Search for "LeadConnector," not "GoHighLevel."</strong> It will appear with a blue-and-white icon in the app list, whether you're setting it as your trigger app or your action app.</li>
-              <li><strong className="text-[#1A2236]">Authenticate the connection.</strong> Zapier's current flow uses an OAuth sign-in: you'll be redirected to a GoHighLevel login screen, where you choose the specific agency and Location you want to authorize, then grant permissions. (Some older guides describe pasting a GoHighLevel API key directly into Zapier instead — that legacy method still exists in some setups, but the OAuth sign-in is what most new connections use now. If your screen looks different from either description, GoHighLevel and Zapier both update their interfaces periodically, so treat this as a general map rather than an exact screenshot.)</li>
+              {/* ✅ CORRECTION A-1: Updated API key deprecation info with sign-in window and deprecation date */}
+              <li><strong className="text-[#1A2236]">Authenticate the connection.</strong> Zapier's LeadConnector app now connects through a sign-in window: you'll be redirected to a GoHighLevel login screen, where you choose the specific agency and Location you want to authorize, then grant permissions. API-key connections were deprecated on 15 November 2026, so reconnect any older ones. (If your screen looks different from this description, GoHighLevel and Zapier both update their interfaces periodically, so treat this as a general map rather than an exact screenshot.)</li>
               <li><strong className="text-[#1A2236]">Confirm you selected the right Location.</strong> If you manage more than one sub-account, this is where mistakes happen. An easy way to verify: after connecting, check the account name Zapier displays against the Location name in your GoHighLevel dashboard before building anything further.</li>
               <li><strong className="text-[#1A2236]">If the Location you expected doesn't show up,</strong> the account you logged in with likely doesn't have admin or API access to that specific Location. Double check permissions inside GoHighLevel before troubleshooting on the Zapier side.</li>
             </ol>
@@ -530,8 +534,9 @@ export default function ConnectZapierToGoHighLevelClient() {
               </table>
             </div>
 
+            {/* ✅ CORRECTION A-2: Removed "dedicated trigger for tag added" claim; corrected to single trigger + webhook workaround */}
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
-              Custom fields are supported on both the trigger and action side, and Zapier's own FAQ for the integration confirms tags can be added or removed through it, with a dedicated trigger available for when a specific tag gets added to a contact.
+              Custom fields are supported on both the trigger and action side, and Zapier's own FAQ for the integration confirms tags can be added or removed through it. Pipeline Stage Changed is the only LeadConnector trigger currently listed — for other events, such as an added tag, send a webhook from a GoHighLevel workflow to Zapier.
             </p>
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
               <strong className="text-[#1A2236]">The distinction that matters here:</strong> these are the things the native Zapier connector supports directly. If what you're trying to do isn't on this list — a highly specific automation that depends on custom object types, or something GoHighLevel exposes only through its API — you're not stuck, but you're no longer in "just add an action" territory. That's a webhook or API conversation, which we get to further down.
@@ -656,35 +661,23 @@ export default function ConnectZapierToGoHighLevelClient() {
               <strong className="text-[#1A2236]">Pipeline-stage notifications to a sales team.</strong> When an opportunity's Pipeline Stage Changed trigger fires — say, a deal moves to "Proposal Sent" — Zapier posts a message to a Slack channel and logs the change to a Google Sheet for reporting. No customer data moves anywhere; this is purely an internal visibility use case, and it's one of the lower-risk ways to use the integration because nothing customer-facing depends on it working perfectly every time.
             </p>
 
+            {/* ✅ CORRECTION A-5: Updated Stripe claim — GHL has native payment triggers for GHL payments; external Stripe may still need Zapier/webhook */}
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
-              <strong className="text-[#1A2236]">Feeding an external accounting or reporting tool.</strong> A payment completes in Stripe. Zapier catches that event and updates a GoHighLevel contact's custom field or applies a tag, which a GoHighLevel workflow then uses to trigger a receipt sequence or move the contact to a "customer" pipeline. This is a case where the logic genuinely needs to live partly outside GoHighLevel, since GoHighLevel doesn't natively watch Stripe events on its own.
+              <strong className="text-[#1A2236]">Feeding an external accounting or reporting tool.</strong> A payment completes in Stripe. Zapier catches that event and updates a GoHighLevel contact's custom field or applies a tag, which a GoHighLevel workflow then uses to trigger a receipt sequence or move the contact to a "customer" pipeline. GoHighLevel has payment triggers for payments taken through GoHighLevel, but payments taken elsewhere in Stripe may still need Zapier or a webhook.
             </p>
 
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
               <strong className="text-[#1A2236]">Booking tools that don't have a native GoHighLevel connection.</strong> Some scheduling apps sync directly with GoHighLevel, but for the ones that don't, Zapier's Calendly and Jobber connections (both listed as popular LeadConnector pairings) can create or update a contact and opportunity the moment a booking is made, without anyone manually re-entering the appointment into the CRM.
             </p>
 
-            {/* Section: Zapier vs Workflows */}
+            {/* Section: Zapier vs Workflows — ✅ CORRECTION A-7: Shortened section with suggested text.
+                NOTE: The link to /blog/gohighlevel-vs-zapier-vs-make-vs-n8n must be added ONLY once that article is live.
+                Until then, the comparison phrase stays as plain text. */}
             <h2 id="zapier-vs-workflows" className="text-2xl md:text-3xl font-bold text-[#1C2E4A] mt-10 mb-4">
               Should You Use Zapier or GoHighLevel Workflows?
             </h2>
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
-              This is the question the article opened with, and it deserves a direct answer instead of "it depends" hand-waving: <strong className="text-[#1A2236]">where should this logic live?</strong>
-            </p>
-            <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
-              GoHighLevel's own <Link href="/services/workflow-automation" className="text-[#0E9BF0] hover:underline">workflow automation</Link> engine already handles triggers and actions entirely inside the platform — no Zapier task cost, no external dependency, and no polling delay on paid plans. If the entire event and the entire response happen inside GoHighLevel — a form is submitted on a GoHighLevel-hosted page, and the response is a tagged contact and an email sequence — there's rarely a good reason to route that through Zapier at all. It adds a dependency, a monthly task cost, and a second system to debug, for no functional gain.
-            </p>
-            <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
-              Zapier earns its place when a different application needs to be part of the loop — something GoHighLevel doesn't talk to directly. The decision framework in practice:
-            </p>
-            <ul className="space-y-1 mb-4 text-sm text-[#5C6880] list-disc list-inside">
-              <li><strong className="text-[#1A2236]">Use native GoHighLevel automation</strong> when the trigger and the action both live inside GoHighLevel, or when the destination is something GoHighLevel already integrates with directly.</li>
-              <li><strong className="text-[#1A2236]">Use Zapier</strong> when an external app is genuinely part of the trigger or the action, and no native GoHighLevel integration exists for it.</li>
-              <li><strong className="text-[#1A2236]">Use a hybrid</strong> (Zapier hands off to a GoHighLevel workflow) when external data needs to enter the CRM, but the customer-facing follow-up logic should live in one consistent place rather than being split across two automation engines.</li>
-              <li><strong className="text-[#1A2236]">Use webhooks or the API directly</strong> when volume, speed, or complexity outgrows what a no-code connector reasonably handles — more on this next.</li>
-            </ul>
-            <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
-              A successful Zapier connection is not, by itself, evidence that Zapier was the right tool for the job. Plenty of technically working Zaps exist that add a monthly cost and a point of failure to something GoHighLevel could have handled natively in one workflow.
+              Use GoHighLevel workflows when the event and the response both happen inside GoHighLevel. Use Zapier when another app is part of the process and GoHighLevel has no suitable native action. For a fuller comparison, including Make, n8n and costs, see GoHighLevel workflows vs Zapier, Make and n8n.
             </p>
 
             {/* Section: Webhooks or API */}
@@ -718,8 +711,9 @@ export default function ConnectZapierToGoHighLevelClient() {
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
               A few billing mechanics worth knowing, confirmed directly from Zapier's own FAQ: triggers never consume a task, checking (polling) for new data never consumes a task, and built-in steps like Filter, Formatter, Path, and Delay are free — only a successfully completed action step counts. If you exceed your plan's task limit, Zapier either switches you to pay-per-task billing (a higher per-task rate, capped at 3x your plan's included volume) or pauses your Zaps until the next billing cycle, depending on your account settings.
             </p>
+            {/* ✅ CORRECTION A-6: Replaced "Agency Pro" with "Founder" throughout */}
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
-              <strong className="text-[#1A2236]">GoHighLevel's</strong> own support documentation confirms three subscription tiers — Starter, Unlimited, and Agency Pro — with Unlimited and Agency Pro explicitly referenced at $297/mo and $497/mo respectively in HighLevel's official pricing guide (when explaining which plans unlock fee rebilling). These line up with the $97/$297/$497 structure reported consistently across independent sources: Starter is capped at a small number of sub-accounts, while Unlimited and Agency Pro add unlimited sub-accounts, white-labeling, and — on Agency Pro specifically — SaaS Mode reselling with full markup control. On top of the base plan, usage-based fees apply for SMS, email, phone numbers, and AI features, billed through GoHighLevel's Agency Wallet. GHL Scale Up's <Link href="/blog/gohighlevel-pricing" className="text-[#0E9BF0] hover:underline">GoHighLevel pricing guide</Link> covers every tier and add-on cost in detail.
+              <strong className="text-[#1A2236]">GoHighLevel's</strong> own support documentation confirms three subscription tiers — Starter, Unlimited, and Founder — with Unlimited and Founder explicitly referenced at $297/mo and $497/mo respectively in HighLevel's official pricing guide (when explaining which plans unlock fee rebilling). These line up with the $97/$297/$497 structure reported consistently across independent sources: Starter is capped at a small number of sub-accounts, while Unlimited and Founder add unlimited sub-accounts, white-labeling, and — on Founder specifically — SaaS Mode reselling with full markup control. On top of the base plan, usage-based fees apply for SMS, email, phone numbers, and AI features, billed through GoHighLevel's Agency Wallet. GHL Scale Up's <Link href="/blog/gohighlevel-pricing" className="text-[#0E9BF0] hover:underline">GoHighLevel pricing guide</Link> covers every tier and add-on cost in detail.
             </p>
             <p className="text-sm md:text-base text-[#5C6880] leading-relaxed mb-4">
               Beyond cost, the integration's real limitations are architectural, not financial: it only covers the triggers and actions LeadConnector explicitly exposes, it depends on Zapier's polling or webhook timing rather than instant execution on every plan, and it requires you (not GoHighLevel or Zapier) to actively manage field mapping and duplicate handling as your data sources multiply.
@@ -780,7 +774,7 @@ export default function ConnectZapierToGoHighLevelClient() {
                 </div>
               </div>
               <p className="text-xs text-[#5C6880] leading-relaxed">
-                GHL Scale Up is a specialised GoHighLevel implementation and SaaS growth agency. Based in India, we serve agencies and businesses across 6 countries with 200+ GoHighLevel builds delivered. This guide reflects direct experience setting up, auditing, and integrating GoHighLevel with Zapier and other platforms. All integration details verified as of September 2026.
+                GHL Scale Up is a specialised GoHighLevel implementation and SaaS growth agency. Based in India, we serve agencies and businesses across 6 countries with 200+ GoHighLevel builds delivered. This guide reflects direct experience setting up, auditing, and integrating GoHighLevel with Zapier and other platforms. All integration details verified as of December 2026.
               </p>
               <Link href="/" className="text-[#0E9BF0] text-xs hover:underline mt-2 inline-block">ghlscaleup.com</Link>
             </div>

@@ -21,12 +21,12 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'article',
     publishedTime: '2026-09-02T00:00:00.000Z',
-    modifiedTime: '2026-09-02T00:00:00.000Z',
+    modifiedTime: '2026-12-27T00:00:00.000Z',
     authors: ['GHL Scale Up Team'],
   },
   twitter: {
     card: 'summary_large_image',
-title: 'How to Connect Zapier to GoHighLevel: Setup Guide',
+    title: 'How to Connect Zapier to GoHighLevel: Setup Guide',
     description: 'Learn how to connect Zapier to GoHighLevel through LeadConnector, map fields, build a Zap, troubleshoot errors, and decide when to use native GHL workflows.',
     images: ['/blog-images/connect-zapier-to-gohighlevel-twitter.jpg'],
     site: '@GHLScaleUp',
@@ -59,7 +59,7 @@ const articleSchema = {
     'Learn how to connect Zapier to GoHighLevel through LeadConnector, map fields, build a Zap, troubleshoot errors, and decide when to use native GHL workflows.',
   image: 'https://www.ghlscaleup.com/blog-images/connect-zapier-to-gohighlevel-og.jpg',
   datePublished: '2026-09-02T00:00:00.000Z',
-  dateModified: '2026-09-02T00:00:00.000Z',
+  dateModified: '2026-12-27T00:00:00.000Z',
   author: {
     '@type': 'Organization',
     name: 'GHL Scale Up Team',

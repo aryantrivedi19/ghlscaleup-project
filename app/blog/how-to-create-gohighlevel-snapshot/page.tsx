@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: 'article',
     url: CANONICAL,
     publishedTime: '2026-05-08T00:00:00Z',
-    modifiedTime: '2026-05-08T00:00:00Z',
+    modifiedTime: '2026-12-27T00:00:00Z',
     authors: ['GHL Scale Up Team'],
     tags: ['GoHighLevel', 'Snapshot', 'Client Onboarding', 'GHL Agency', 'Snapshots'],
     images: [
@@ -67,8 +67,9 @@ const FAQS = [
     a: 'In Agency View, go to Accounts → Sub-Accounts and create a new sub-account. During the setup, select your Snapshot from the dropdown. GHL deploys all Snapshot assets to the new account automatically. After creation, spend 30–60 minutes customising business name, phone number, logo, email templates, and any placeholder copy for that specific client.',
   },
   {
+    // ✅ CORRECTION D: Replaced "does not overwrite" with Override/Skip explanation
     q: 'Can I load a Snapshot into an existing sub-account?',
-    a: 'Yes. Go to Agency View → Sub-Accounts → find the account → Actions → Load Snapshot. Loading adds Snapshot assets alongside existing ones — it does not overwrite. Be aware this can create duplicate workflows or funnels if the account already has similar items from a previous Snapshot. Review the account after loading and remove any duplicates.',
+    a: 'Yes. Go to Agency View → Sub-Accounts → find the account → Actions → Load Snapshot. When loading, GHL asks you to choose Override or Skip for existing items. Override replaces the existing item with the Snapshot version — and that replacement can\'t be undone from the snapshot load, so take a backup first. Skip keeps the existing item and leaves the Snapshot version out. Be aware this can create duplicate workflows or funnels if the account already has similar items from a previous Snapshot. Review the account after loading and remove any duplicates.',
   },
   {
     q: 'Can I sell my GoHighLevel Snapshot?',
@@ -89,7 +90,7 @@ export default function CreateSnapshotPage() {
       'Build, deploy, and sell GoHighLevel Snapshots. Reduce client onboarding from 40 hours to under 2 hours. Step-by-step guide.',
     image: [OG_IMAGE],
     datePublished: '2026-05-08',
-    dateModified: '2026-05-08',
+    dateModified: '2026-12-27',
     author: {
       '@type': 'Organization',
       name: 'GHL Scale Up Team',

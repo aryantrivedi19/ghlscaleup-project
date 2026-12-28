@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
     publishedTime: '2026-11-12T00:00:00Z',
 
-    modifiedTime: '2026-11-12T00:00:00Z',
+    modifiedTime: '2026-12-27T00:00:00Z',
 
     authors: ['GHL Scale Up Team'],
 
@@ -90,7 +90,7 @@ export default function SyncGHLGoogleSheetsPage() {
               'https://www.ghlscaleup.com/images/blog/sync-gohighlevel-google-sheets-og.jpg',
 
             datePublished: '2026-11-12',
-            dateModified: '2026-11-12',
+            dateModified: '2026-12-27',
 
             author: {
               '@type': 'Organization',
@@ -148,7 +148,7 @@ export default function SyncGHLGoogleSheetsPage() {
                 name: 'Can GoHighLevel connect directly to Google Sheets?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Yes. GoHighLevel has a Google Sheets workflow action, documented as a Premium Workflow Action, that can create, look up, update and clear rows. It works from inside a workflow, so GoHighLevel sends data to the sheet. A Google Sheets trigger that starts a workflow was not documented.',
+                  text: 'Yes. GoHighLevel has a Google Sheets workflow action, documented as a Premium Workflow Action, that can create, look up, update and clear rows. It works from inside a workflow, so GoHighLevel sends data to the sheet. Beta Google Sheets triggers also exist and check for new rows about every five minutes — they are not instant.',
                 },
               },
 
@@ -184,7 +184,7 @@ export default function SyncGHLGoogleSheetsPage() {
                 name: 'Can I sync Google Sheets changes back to GoHighLevel?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: "Not with a documented native trigger. Zapier and Make can watch a sheet and then add or update contacts and opportunities. Make's Watch Changes trigger only detects edits made by a user in the Sheets app, not script or API changes.",
+                  text: "Not with a documented native trigger in the standard workflow builder. The beta Google Sheets triggers check for new rows about every five minutes, but reverse sync is still usually done with Zapier or Make, which can watch a sheet and then add or update contacts and opportunities. Make's Watch Changes trigger only detects edits made by a user in the Sheets app, not script or API changes.",
                 },
               },
 
@@ -193,7 +193,7 @@ export default function SyncGHLGoogleSheetsPage() {
                 name: 'How often can the sync run?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Event-based workflows run when the trigger fires. The Scheduler trigger cannot run more than once per hour and does not backfill missed runs. Google Sheets API write quotas also apply for custom setups. No source promises instant sync.',
+                  text: 'Event-based workflows run when the trigger fires. The Scheduler trigger cannot run more than once per hour and does not backfill missed runs. Beta Google Sheets triggers check about every five minutes. Google Sheets API write quotas also apply for custom setups. No source promises instant sync.',
                 },
               },
 
@@ -219,7 +219,8 @@ export default function SyncGHLGoogleSheetsPage() {
         }}
       />
 
-      <SyncGHLGoogleSheetsClient />      {/* Breadcrumb schema */}
+      <SyncGHLGoogleSheetsClient />
+      {/* Breadcrumb schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

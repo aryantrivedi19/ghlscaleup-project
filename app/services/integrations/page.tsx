@@ -122,13 +122,15 @@ export default function IntegrationsAPIPage() {
     }
   ];
 
+  // ✅ CORRECTION C-4: Removed "Most integrations have 99.9% uptime" (no evidence shown)
+  // ✅ CORRECTION C-10: Removed unverifiable "3-5 days" / "1-2 weeks" setup times; softened wording
   const faqs = [
               { q: 'What tools can you integrate with GHL?', a: 'Almost any tool with an API. We regularly integrate with Zapier, Make.com, Stripe, PayPal, Google Analytics, Google Ads, Facebook Ads, Salesforce, HubSpot, Shopify, WooCommerce, and custom applications.' },
               { q: 'Do I need technical skills to manage integrations?', a: 'No. We build and configure the integrations for you. You get a system that works automatically. We can provide training if you need to make changes later.' },
-              { q: 'How reliable are the integrations?', a: 'We build with reliability in mind. We use proven platforms, test thoroughly, and set up monitoring. Most integrations have 99.9% uptime and include error handling for edge cases.' },
+              { q: 'How reliable are the integrations?', a: 'We build with reliability in mind. We use proven platforms, test thoroughly, and set up monitoring and error handling for edge cases. Because connections expire and APIs change, we also set up alerting so problems are caught quickly rather than silently.' },
               { q: 'Can you build custom API connections?', a: 'Yes. We can build custom integrations using GHLs API and your other tools APIs. This is ideal for connecting to proprietary software or building specialized workflows.' },
-              { q: 'How long does integration setup take?', a: 'Simple Zapier or Make.com integrations take 3-5 days. Complex custom API integrations with multiple tools take 1-2 weeks. We provide timeline during consultation.' },
-              { q: 'What about security?', a: 'We follow security best practices. We use OAuth where possible, store API keys securely, and never expose sensitive data. Your integrations are secure and compliant.' },
+              { q: 'How long does integration setup take?', a: 'Simple integrations are typically delivered within a week; complex custom API integrations take longer. We provide a timeline during consultation.' },
+              { q: 'What about security?', a: 'We follow security best practices. We use OAuth where possible, store access tokens securely, and never expose sensitive data. Your integrations are secure and compliant.' },
             ];
 
             generateFaqSchema(faqs);
@@ -168,21 +170,16 @@ export default function IntegrationsAPIPage() {
             <div>
               <div className="bg-white/10 border border-white/15 rounded-2xl p-6 md:p-8">
                 <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.08em] text-white/50 mb-5">Integration Results</h3>
+                {/* ✅ CORRECTION C-5: Removed "200+ integrations built" and "50+ platforms connected"
+                    (no dated internal record to verify either count) */}
+                {/* ✅ CORRECTION C-1: Removed "100% data sync reliability" row */}
                 <div className="flex items-center gap-4 py-3 border-b border-white/10">
-                  <div className="text-[1.4rem] font-extrabold text-[#F8D000] tracking-[-0.03em] min-w-[80px]">200+</div>
-                  <div className="text-[0.78rem] text-white/50">Integrations built</div>
-                </div>
-                <div className="flex items-center gap-4 py-3 border-b border-white/10">
-                  <div className="text-[1.4rem] font-extrabold text-[#F8D000] tracking-[-0.03em] min-w-[80px]">50+</div>
-                  <div className="text-[0.78rem] text-white/50">Platforms connected</div>
-                </div>
-                <div className="flex items-center gap-4 py-3 border-b border-white/10">
-                  <div className="text-[1.4rem] font-extrabold text-[#F8D000] tracking-[-0.03em] min-w-[80px]">100%</div>
-                  <div className="text-[0.78rem] text-white/50">Data sync reliability</div>
-                </div>
-                <div className="flex items-center gap-4 py-3">
                   <div className="text-[1.4rem] font-extrabold text-[#F8D000] tracking-[-0.03em] min-w-[80px]">Real-time</div>
                   <div className="text-[0.78rem] text-white/50">Data flow between tools</div>
+                </div>
+                <div className="flex items-center gap-4 py-3">
+                  <div className="text-[1.4rem] font-extrabold text-[#F8D000] tracking-[-0.03em] min-w-[80px]">Monitored</div>
+                  <div className="text-[0.78rem] text-white/50">Error alerts and health checks</div>
                 </div>
               </div>
             </div>
@@ -214,7 +211,8 @@ export default function IntegrationsAPIPage() {
               { icon: <BarChart3 className="w-5 h-5" />, color: 'yellow', title: 'Google Analytics & Tracking', description: 'Connect GA4, Facebook Pixel, and other tracking tools. Measure campaign performance and track conversions from your GHL funnels.' },
               { icon: <Mail className="w-5 h-5" />, color: 'blue', title: 'Email & Calendar Sync', description: 'Sync Gmail, Outlook, Google Calendar, and other email tools. Keep conversations and appointments in sync across platforms.' },
               { icon: <Plug className="w-5 h-5" />, color: 'green', title: 'Custom Webhooks', description: 'Build custom webhooks to send data from GHL to your own applications or receive data from external sources to trigger GHL workflows.' },
-              { icon: <RefreshCw className="w-5 h-5" />, color: 'yellow', title: 'Bidirectional Data Sync', description: 'Two-way sync between GHL and your other tools. Changes in one system reflect automatically in the other. No manual updates.' },
+              // ✅ CORRECTION C-7: Added field ownership and conflict rules caveat for two-way sync
+              { icon: <RefreshCw className="w-5 h-5" />, color: 'yellow', title: 'Bidirectional Data Sync', description: 'Two-way sync between GHL and your other tools. Both sides need agreed field ownership and conflict rules, because two-way sync without those rules can overwrite good data.' },
             ].map((item, index) => (
               <div key={index} className="bg-white border border-[#E8EDF4] rounded-xl p-7 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(28,46,74,0.08)] hover:border-[#0E9BF0] transition-all">
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3.5 ${
@@ -263,14 +261,8 @@ export default function IntegrationsAPIPage() {
                 <h3 className="text-[1.1rem] font-bold mb-4">The Cost of Disconnected Tools</h3>
                 <p className="text-[0.85rem] font-light text-white/60 leading-relaxed mb-3">Without integrations, your team spends hours copying data between systems. Errors creep in. Information gets lost. Decisions are made on outdated data.</p>
                 <p className="text-[0.85rem] font-light text-white/60 leading-relaxed mb-5">Our integrations connect your entire tech stack. Data flows automatically between tools. Your team focuses on work, not data entry.</p>
-                <div className="flex items-center gap-3 py-3 border-t border-white/10">
-                  <div className="text-[1.3rem] font-extrabold text-[#F8D000] min-w-[70px]">10+</div>
-                  <div className="text-[0.78rem] text-white/50">Hours saved weekly on data entry</div>
-                </div>
-                <div className="flex items-center gap-3 py-3 border-t border-white/10">
-                  <div className="text-[1.3rem] font-extrabold text-[#F8D000] min-w-[70px]">100%</div>
-                  <div className="text-[0.78rem] text-white/50">Data accuracy with automated sync</div>
-                </div>
+                {/* ✅ CORRECTION C-6: Removed "10+ hours saved weekly on data entry" (no source) */}
+                {/* ✅ CORRECTION C-2: Removed "100% data accuracy with automated sync" */}
                 <div className="flex items-center gap-3 py-3 border-t border-white/10">
                   <div className="text-[1.3rem] font-extrabold text-[#F8D000] min-w-[70px]">Real-time</div>
                   <div className="text-[0.78rem] text-white/50">Updates across all your tools</div>
@@ -293,13 +285,15 @@ export default function IntegrationsAPIPage() {
               How We Connect Your<br />
               <span className="text-[#0E9BF0]">Tech Stack</span>
             </h2>
-            <p className="text-[0.9rem] font-light text-[#4A5568] leading-relaxed">A methodical approach to building reliable integrations that never break.</p>
+            {/* ✅ CORRECTION C-3: Replaced "reliable integrations that never break" with the methodical wording */}
+            <p className="text-[0.9rem] font-light text-[#4A5568] leading-relaxed">A methodical approach to building, testing and monitoring your integrations.</p>
           </div>
           <div className="flex flex-col">
             {[
               { title: 'Discovery & Architecture', description: 'We map your current tools, data flows, and integration needs. We identify which systems need to sync and what data should flow between them.' },
               { title: 'Platform Selection', description: 'We choose the right integration platform for your needs Zapier, Make.com, custom code, or direct API connections. We match the solution to your budget and requirements.' },
-              { title: 'Connection & Authentication', description: 'We securely connect all your tools, set up API keys, and configure authentication. Security is our priority your data stays protected.' },
+              // ✅ CORRECTION C-8: "Set up API keys" → "Set up secure sign-in or access tokens"
+              { title: 'Connection & Authentication', description: 'We securely connect all your tools, set up secure sign-in or access tokens, and configure authentication. Security is our priority your data stays protected.' },
               { title: 'Workflow Configuration', description: 'We build the integration workflows triggers, actions, filters, and data mapping. We test every path to ensure reliability.' },
               { title: 'Testing & Monitoring', description: 'We test integrations with real data, monitor performance, and set up error alerts. Your integrations work consistently, not just on test day.' },
             ].map((step, index) => (
@@ -381,7 +375,8 @@ export default function IntegrationsAPIPage() {
             <Link href="/contact" className="bg-[#F8D000] text-[#0B1421] px-10 py-4 rounded-[10px] text-[0.92rem] font-bold hover:bg-[#FFE44D] hover:-translate-y-[2px] hover:shadow-[0_8px_24px_rgba(248,208,0,0.2)] transition-all">
               Book Your Free Integration Audit →
             </Link>
-            <Link href="mailto:aryan@finzie.co" className="bg-transparent text-white px-10 py-4 rounded-[10px] text-[0.92rem] font-medium border border-white/15 hover:border-white/30 hover:bg-white/5 transition-all">
+            {/* ✅ CORRECTION C-9: Changed aryan@finzie.co → aryan@ghlscaleup.com (one address, own domain) */}
+            <Link href="mailto:aryan@ghlscaleup.com" className="bg-transparent text-white px-10 py-4 rounded-[10px] text-[0.92rem] font-medium border border-white/15 hover:border-white/30 hover:bg-white/5 transition-all">
               Or Email Us Directly
             </Link>
           </div>

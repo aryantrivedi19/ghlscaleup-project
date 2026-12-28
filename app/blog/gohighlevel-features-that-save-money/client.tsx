@@ -697,9 +697,11 @@ export default function FeaturesSaveMoneyClient() {
               ))}
             </div>
 
-            {/* Note */}
+            {/* ✅ CORRECTION D: Removed the visible editor note asking to "confirm plan prices before publishing".
+                Plan prices are confirmed ($97 Starter / $297 Unlimited / $497 Founder).
+                Kept the legitimate caveats only. */}
             <p className="text-xs text-[#5C6880] leading-relaxed mb-6 mt-6">
-              Prices from HighLevel, DocuSign, ActiveCampaign, ClickFunnels, Close, Calendly, Zapier and Twilio were gathered from search results and help pages in November 2026. HighLevel's own pricing page could not be opened while preparing this article, so please confirm plan prices before publishing. The story about $2,900 a month comes from a creator's video and is not a GHL Scale Up result.
+              Prices from HighLevel, DocuSign, ActiveCampaign, ClickFunnels, Close, Calendly, Zapier and Twilio were gathered from search results and help pages in November 2026. Software prices change often, so treat them as a guide and check the latest on each company's website. The story about $2,900 a month comes from a creator's video and is not a GHL Scale Up result.
             </p>
 
             {/* CTA - After FAQ */}

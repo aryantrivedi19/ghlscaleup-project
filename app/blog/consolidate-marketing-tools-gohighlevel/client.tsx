@@ -85,11 +85,12 @@ export default function ConsolidateMarketingToolsClient() {
     },
     {
       q: "How much can I save by switching to GoHighLevel?",
-      a: "Most agencies running a 5 to 8 tool stack save $200 to $500 per month in direct subscription costs after switching to GoHighLevel Unlimited at $297 per month. Agencies replacing Birdeye, Podium, or Weave alongside their CRM and email tools often save $500 to $1,000 per month. Adding recovered integration maintenance time (typically 3 to 5 hours per month that teams spend fixing broken Zapier connections) adds another $150 to $300 per month in real cost savings."
+      a: "Most agencies running a 5 to 8 tool stack save an estimated $200 to $500 per month in direct subscription costs after switching to GoHighLevel Unlimited at $297 per month (based on GHL Scale Up's internal tool-stack audits and the GoHighLevel Tool Stack Savings Calculator; actual savings depend on your specific stack and tiers). Agencies replacing Birdeye, Podium, or Weave alongside their CRM and email tools often save an estimated $500 to $1,000 per month. Adding recovered integration maintenance time (typically 3 to 5 hours per month that teams spend fixing broken Zapier connections) adds another estimated $150 to $300 per month in real cost savings."
     },
     {
+      // ✅ CORRECTION B-1: Replaced "workflow automation (Zapier, Make)" with qualified wording
       q: "What tools does GoHighLevel replace?",
-      a: "GoHighLevel replaces tools across 14 categories: CRM (HubSpot, Zoho, Pipedrive), email marketing (Mailchimp, ActiveCampaign, ConvertKit), SMS (Twilio, SimpleTexting), funnels (ClickFunnels, Leadpages), website builder, booking calendar (Calendly, Acuity), workflow automation (Zapier, Make), reputation management (Birdeye, Podium, Weave), course hosting (Kajabi, Teachable), AI chatbot (Intercom, ManyChat), AI Voice Agent, and reporting dashboards. At higher plans it also adds white-label capability and SaaS resale."
+      a: "GoHighLevel replaces tools across 14 categories: CRM (HubSpot, Zoho, Pipedrive), email marketing (Mailchimp, ActiveCampaign, ConvertKit), SMS (Twilio, SimpleTexting), funnels (ClickFunnels, Leadpages), website builder, booking calendar (Calendly, Acuity), reputation management (Birdeye, Podium, Weave), course hosting (Kajabi, Teachable), AI chatbot (Intercom, ManyChat), AI Voice Agent, and reporting dashboards. It may also replace some uses of Zapier or Make, depending on the integrations and automation requirements. At higher plans it also adds white-label capability and SaaS resale."
     },
     {
       q: "How long does it take to consolidate to GoHighLevel?",
@@ -116,6 +117,8 @@ export default function ConsolidateMarketingToolsClient() {
     { id: 'faq', title: '6. Frequently Asked Questions' },
   ];
 
+  // ✅ CORRECTION B-2: Changed "Workflow automation: Zapier, Make, ActiveCampaign automations" →
+  // "Some Zapier and Make automations" + note that external app steps may cost extra
   const toolCategories = [
     { category: 'CRM and contact management', commonTools: 'HubSpot, Zoho CRM, Pipedrive, Keap', ghlEquivalent: 'GHL CRM with unlimited contacts, pipelines, smart lists, unified inbox', availableOn: 'All plans' },
     { category: 'Email marketing', commonTools: 'Mailchimp, ActiveCampaign, ConvertKit', ghlEquivalent: 'GHL email campaigns, drip sequences, broadcasts', availableOn: 'All plans' },
@@ -123,7 +126,7 @@ export default function ConsolidateMarketingToolsClient() {
     { category: 'Funnel and landing page builder', commonTools: 'ClickFunnels, Leadpages, Unbounce', ghlEquivalent: 'GHL funnel builder with unlimited funnels and pages', availableOn: 'All plans' },
     { category: 'Website builder', commonTools: 'WordPress (basic), Wix, Squarespace', ghlEquivalent: 'GHL website builder with full page editing', availableOn: 'All plans' },
     { category: 'Booking and calendar', commonTools: 'Calendly, Acuity, Book Like a Boss', ghlEquivalent: 'GHL booking calendar with reminders and routing', availableOn: 'All plans' },
-    { category: 'Workflow automation', commonTools: 'Zapier, Make, ActiveCampaign automations', ghlEquivalent: 'GHL workflow builder with 100+ triggers and actions', availableOn: 'All plans' },
+    { category: 'Workflow automation', commonTools: 'Some Zapier and Make automations. Note: external app steps may cost extra, as HighLevel charges for premium actions', ghlEquivalent: 'GHL workflow builder with 100+ triggers and actions', availableOn: 'All plans' },
     { category: 'Reputation management', commonTools: 'Birdeye, Podium, Weave', ghlEquivalent: 'GHL reputation management with automated review requests and AI responses', availableOn: 'All plans' },
     { category: 'Course and membership hosting', commonTools: 'Kajabi, Teachable, Thinkific', ghlEquivalent: 'GHL membership and course module', availableOn: 'All plans' },
     { category: 'AI chatbot', commonTools: 'Intercom, Drift, ManyChat', ghlEquivalent: 'GHL Conversation AI across SMS, chat, and social', availableOn: 'All plans' },
@@ -210,7 +213,7 @@ export default function ConsolidateMarketingToolsClient() {
             </div>
             <div>
               <div className="text-sm font-medium text-white">GHL Scale Up Team</div>
-              <div className="text-xs text-white/50">GoHighLevel Specialists · 200+ Builds Delivered · Updated June 2026</div>
+              <div className="text-xs text-white/50">GoHighLevel Specialists · 200+ Builds Delivered · Updated December 2026</div>
             </div>
           </div>
 
@@ -300,7 +303,7 @@ export default function ConsolidateMarketingToolsClient() {
               </div>
               <p className="text-xs text-white/60 leading-relaxed mb-3">
                 5+ years GHL experience · 200+ systems built and consolidated globally. Tool stack cost data sourced from
-                GoHighLevel Tool Stack Savings Calculator and verified against official platform pricing as of June 2026.
+                GoHighLevel Tool Stack Savings Calculator and verified against official platform pricing as of December 2026.
               </p>
               <Link href="https://www.ghlscaleup.com" className="text-[#0E9BF0] text-xs hover:underline">ghlscaleup.com</Link>
             </div>
@@ -420,6 +423,8 @@ export default function ConsolidateMarketingToolsClient() {
               </div>
             </div>
 
+            {/* ✅ CORRECTION B-3: State the assumption for the Zapier $49 figure —
+                2,000-task tier, billed annually, with every Zap replaceable */}
             <div className="bg-[#FFFBE6] border border-[rgba(248,208,0,0.2)] rounded-xl p-4 my-4">
               <div className="flex items-center gap-2 mb-2">
                 <DollarSign className="w-4 h-4 text-[#F8D000]" />
@@ -427,6 +432,7 @@ export default function ConsolidateMarketingToolsClient() {
               </div>
               <p className="text-sm text-[#1A2236] leading-relaxed">
                 A common 7-tool agency stack: HubSpot CRM ($50/mo) + Mailchimp ($30/mo) + SimpleTexting SMS ($25/mo) + ClickFunnels ($97/mo) + Calendly Teams ($16/mo) + Zapier Professional ($49/mo) + Birdeye reviews ($299/mo) = <strong className="text-[#DC3545]">$566 per month.</strong>
+                The Zapier $49 figure assumes the 2,000-task Professional tier billed annually, with every Zap replaceable by a GoHighLevel workflow — if one Zap must stay, that part of the saving disappears.
                 Plus 4 hours of integration maintenance per month at $50/hour = $200 in team time. Real monthly cost: $766. GoHighLevel Unlimited: $297 per month.
                 Monthly saving: <strong className="text-[#25C97D]">$469.</strong> Annual saving: <strong className="text-[#25C97D]">$5,628</strong> before counting the missed revenue from broken automations.
               </p>
@@ -533,6 +539,18 @@ export default function ConsolidateMarketingToolsClient() {
                   </div>
                 </div>
               </div>
+              {/* ✅ CORRECTION B-4: Added multi-system automation point.
+                  NOTE: The anchor "which automations still need another tool" must stay PLAIN TEXT
+                  until the new comparison article is live. Do NOT wrap in a Link yet. */}
+              <div className="bg-white border border-[#DDE1E9] rounded-xl p-3">
+                <div className="flex items-start gap-3">
+                  <XCircle className="w-5 h-5 text-[#DC3545] flex-shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="text-sm font-bold text-[#1A2236]">Multi-system automation</h3>
+                    <p className="text-sm text-[#5C6880]">When a process spans several external systems, a connector may still be needed. For a full breakdown of which automations still need another tool, see our GoHighLevel workflows vs Zapier, Make and n8n comparison.</p>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="bg-[#E8FAF2] border border-[rgba(37,201,125,0.2)] rounded-xl p-4 my-4">
@@ -594,16 +612,17 @@ export default function ConsolidateMarketingToolsClient() {
               </div>
             </div>
 
+            {/* ✅ CORRECTION: Savings range labelled as estimates with stated basis */}
             <div className="bg-[#E8FAF2] border border-[rgba(37,201,125,0.2)] rounded-xl p-4 my-4">
               <div className="flex items-center gap-2 mb-2">
                 <TrendingUp className="w-4 h-4 text-[#25C97D]" />
-                <span className="text-sm font-bold text-[#25C97D]">MOST AGENCIES SAVE $200 TO $500+ PER MONTH</span>
+                <span className="text-sm font-bold text-[#25C97D]">MOST AGENCIES SAVE AN ESTIMATED $200 TO $500+ PER MONTH</span>
               </div>
               <p className="text-sm text-[#1A2236] leading-relaxed">
-                Based on the tool stack calculator data and what we see across 200+ GHL builds, most agencies running a standard 5 to 8 tool stack save
-                between $200 and $500 per month in direct subscription costs after switching to GoHighLevel Unlimited. Agencies replacing Birdeye, Podium,
-                or Weave alongside their CRM and email tools save $500 to $1,000 per month. The integration maintenance saving adds another $150 to $300
-                per month in recovered team time. The consolidation pays for itself in the first 30 days for most agencies.
+                These are estimates based on the GoHighLevel Tool Stack Savings Calculator and GHL Scale Up's internal tool-stack audits across 200+ GHL builds — not a guaranteed result. Most agencies running a standard 5 to 8 tool stack save
+                an estimated $200 to $500 per month in direct subscription costs after switching to GoHighLevel Unlimited. Agencies replacing Birdeye, Podium,
+                or Weave alongside their CRM and email tools save an estimated $500 to $1,000 per month. The integration maintenance saving adds another estimated $150 to $300
+                per month in recovered team time. Your actual saving depends on your specific stack, tiers, and whether every replaced tool can be fully retired. The consolidation pays for itself in the first 30 days for most agencies.
               </p>
             </div>
 
