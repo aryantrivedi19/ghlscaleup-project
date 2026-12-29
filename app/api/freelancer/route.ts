@@ -209,61 +209,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // ======================================================
-    // SUPABASE STORAGE - TEMPORARILY DISABLED
-    // ======================================================
-    //
-    // When Supabase is upgraded, uncomment this section.
-    //
-    // let resumeUrl = null;
-    // let portfolioUrl = null;
-    //
-    // if (resumeFile && resumeFile.size > 0) {
-    //   const fileExt = resumeFile.name.split('.').pop();
-    //   const fileName = `${uuidv4()}.${fileExt}`;
-    //   const filePath = `resumes/${fileName}`;
-    //
-    //   const { error: uploadError } = await supabaseServer.storage
-    //     .from('ghl_freelancer_documents')
-    //     .upload(filePath, resumeFile, {
-    //       cacheControl: '3600',
-    //       upsert: false,
-    //     });
-    //
-    //   if (uploadError) {
-    //     console.error('Resume upload error:', uploadError);
-    //     throw new Error(`Resume upload failed: ${uploadError.message}`);
-    //   }
-    //
-    //   const { data: urlData } = supabaseServer.storage
-    //     .from('ghl_freelancer_documents')
-    //     .getPublicUrl(filePath);
-    //
-    //   resumeUrl = urlData.publicUrl;
-    // }
-    //
-    // if (portfolioFile && portfolioFile.size > 0) {
-    //   const fileExt = portfolioFile.name.split('.').pop();
-    //   const fileName = `${uuidv4()}.${fileExt}`;
-    //   const filePath = `portfolios/${fileName}`;
-    //
-    //   const { error: uploadError } = await supabaseServer.storage
-    //     .from('ghl_freelancer_documents')
-    //     .upload(filePath, portfolioFile, {
-    //       cacheControl: '3600',
-    //       upsert: false,
-    //     });
-    //
-    //   if (uploadError) {
-    //     console.error('Portfolio upload error:', uploadError);
-    //   } else {
-    //     const { data: urlData } = supabaseServer.storage
-    //       .from('ghl_freelancer_documents')
-    //       .getPublicUrl(filePath);
-    //
-    //     portfolioUrl = urlData.publicUrl;
-    //   }
-    // }
 
     // ======================================================
     // TEMPORARY FILE URL VALUES
@@ -272,44 +217,6 @@ export async function POST(request: NextRequest) {
     const resumeUrl = null;
     const portfolioUrl = null;
 
-    // ======================================================
-    // SUPABASE DATABASE - TEMPORARILY DISABLED
-    // ======================================================
-    //
-    // When Supabase is upgraded, uncomment this section.
-    //
-    // const { data, error } = await supabaseServer
-    //   .from('ghl_freelancer_onboarding')
-    //   .insert({
-    //     first_name: firstName,
-    //     last_name: lastName,
-    //     email,
-    //     phone,
-    //     country,
-    //     developer_type: developerType,
-    //     experience_level: experienceLevel,
-    //     expertise_area: finalExpertiseArea,
-    //     custom_expertise: customExpertiseValue,
-    //     looking_for: lookingFor,
-    //     specialisations: specialisations || null,
-    //     tools_known: toolsKnown || null,
-    //     rate_expectation: rate,
-    //     availability: availability,
-    //     resume_url: resumeUrl,
-    //     portfolio_url: portfolioUrl,
-    //     portfolio_link: portfolioLink || null,
-    //     extra_info: extraInfo || null,
-    //     status: 'pending',
-    //     created_at: new Date().toISOString(),
-    //     updated_at: new Date().toISOString(),
-    //   })
-    //   .select()
-    //   .single();
-    //
-    // if (error) {
-    //   console.error('Database insert error:', error);
-    //   throw new Error(`Database insert failed: ${error.message}`);
-    // }
 
     // ======================================================
     // GOHIGHLEVEL WEBHOOK
