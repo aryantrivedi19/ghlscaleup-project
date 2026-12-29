@@ -1,17 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-// ======================================================
-// SUPABASE TEMPORARILY DISABLED
-// Keep these imports for future use.
-// ======================================================
-
-// import { supabaseServer } from '@/lib/supabaseServer';
-// import { v4 as uuidv4 } from 'uuid';
 
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();
-
     // Extract form fields
     const firstName = formData.get('firstName') as string;
     const lastName = formData.get('lastName') as string;
