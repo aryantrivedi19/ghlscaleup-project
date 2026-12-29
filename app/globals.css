@@ -84,9 +84,6 @@
 
 
 
-/* ── GHL Chat Widget fade-in animation ──
-   Add this to the bottom of your globals.css
-   ─────────────────────────────────────── */
 
 @keyframes fadeInWidget {
   from {
