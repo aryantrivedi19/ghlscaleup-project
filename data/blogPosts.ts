@@ -14,6 +14,17 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
       {
+            icon: 'Bot',
+            tag: 'AI',
+            title: 'GoHighLevel Conversation AI vs Voice AI vs AI Employee: Which Do You Need?',
+            excerpt: 'Conversation AI handles messages. Voice AI handles calls. AI Employee is the plan that can cover both. See which you need, what it costs and the limits.',
+            slug: 'gohighlevel-ai-employee',
+            date: 'December 29, 2026',
+            readTime: '32 min read',
+            featured: true,
+            image: '/blog/gohighlevel-ai-agents-vs-ai-employee-plan.png',
+      },
+      {
             icon: 'Home',
             tag: 'Real Estate',
             title: 'How to Check a Real Estate Enquiry Is Assigned to the Right Agent in GoHighLevel',
@@ -1146,17 +1157,7 @@ export const blogPosts: BlogPost[] = [
             featured: true,
             image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop',
       },
-      {
-            icon: 'Bot',
-            tag: 'AI',
-            title: 'GoHighLevel Conversation AI vs Voice AI vs AI Employee: Which Do You Need?',
-            excerpt: 'Conversation AI handles messages. Voice AI handles calls. AI Employee is the plan that can cover both. See which you need, what it costs and the limits.',
-            slug: 'gohighlevel-ai-employee',
-            date: 'December 29, 2026',
-            readTime: '32 min read',
-            featured: true,
-            image: '/blog/gohighlevel-ai-agents-vs-ai-employee-plan.png',
-      },
+      
       {
             icon: 'Wrench',
             tag: 'Home Services',
